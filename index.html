@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonFuture - Создание продающих сайтов</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.min.css" media="screen">
+    
+    <!-- Preload LCP image -->
+    <link rel="preload" as="image" href="https://randomuser.me/api/portraits/men/32.jpg">
+    
+    <!-- Inline critical CSS (first contentful paint) -->
+    <style>
+        :root {
+            --primary-color: #00f3ff;
+            --secondary-color: #ff00cc;
+            --accent-color: #00ff9d;
+            --dark-bg: #0a0a16;
+            --darker-bg: #050510;
+            --light-text: #ffffff;
+            --gray-text: #a0a0c0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            will-change: transform;
+        }
+        
+        .hero-content {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Header critical styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.5s ease;
+            will-change: transform, background-color;
+        }
+        
+        /* Mobile menu critical */
+        .nav-links {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+        }
+    </style>
+    
+    <!-- Noscript fallback -->
+    <noscript>
+        <style>
+            .hero-content { opacity: 1; }
+            .stat-number { opacity: 1; }
+        </style>
+    </noscript>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">NeonFuture</a>
+                <div class="menu-toggle" id="menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#demo">Портфолио</a></li>
+                    <li><a href="#testimonials">Отзывы</a></li>
+                    <li><a href="#stats">Результаты</a></li>
+                    <li><a href="#contact">Заказать</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="floating-elements" aria-hidden="true">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Создаем продающие сайты для вашего бизнеса</h1>
+                <p>От концепции до реализации: современные, интерактивные и эффективные веб-решения, которые привлекают клиентов и увеличивают продажи.</p>
+                <a href="#contact" class="cta-button">Заказать сайт <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Лендинг-пейдж</h3>
+                    <p>Одностраничный сайт для быстрого запуска продукта или услуги с максимальной конверсией</p>
+                    <div class="price">от 25 000 ₽</div>
+                    <ul class="service-features">
+                        <li>Адаптивный дизайн</li>
+                        <li>SEO-оптимизация</li>
+                        <li>Интеграция с соцсетями</li>
+                        <li>Аналитика и метрики</li>
+                        <li>Срок: 5-7 дней</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Интернет-магазин</h3>
+                    <p>Полнофункциональный онлайн-магазин с системой управления товарами и заказами</p>
+                    <div class="price">от 60 000 ₽</div>
+                    <ul class="service-features">
+                        <li>Каталог товаров</li>
+                        <li>Корзина и оплата</li>
+                        <li>Личный кабинет</li>
+                        <li>Админ-панель</li>
+                        <li>Срок: 14-21 день</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Корпоративный сайт</h3>
+                    <p>Многостраничный сайт для компании с полным представлением услуг и портфолио</p>
+                    <div class="price">от 45 000 ₽</div>
+                    <ul class="service-features">
+                        <li>До 10 страниц</li>
+                        <li>Блог и новости</li>
+                        <li>Форма обратной связи</li>
+                        <li>Интеграция с CRM</li>
+                        <li>Срок: 10-15 дней</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <h2 class="section-title">Наше портфолио</h2>
+            <div class="demo-container">
+                <div class="demo-content">
+                    <h3>Примеры наших работ</h3>
+                    <p>Посмотрите, как мы можем преобразить ваш сайт. Выберите стиль, который лучше всего подходит вашему бизнесу.</p>
+                    
+                    <div class="color-picker">
+                        <div class="color-option active" data-color="default">
+                            <div class="color-preview" style="background: linear-gradient(45deg, #00f3ff, #ff00cc);"></div>
+                            <div class="color-info">
+                                <h4>Технологичный стиль</h4>
+                                <p>Для IT-компаний и стартапов</p>
+                            </div>
+                        </div>
+                        <div class="color-option" data-color="green">
+                            <div class="color-preview" style="background: linear-gradient(45deg, #00ff9d, #00b3ff);"></div>
+                            <div class="color-info">
+                                <h4>Эко-стиль</h4>
+                                <p>Для экологичных и wellness-брендов</p>
+                            </div>
+                        </div>
+                        <div class="color-option" data-color="purple">
+                            <div class="color-preview" style="background: linear-gradient(45deg, #9d4edd, #ff00cc);"></div>
+                            <div class="color-info">
+                                <h4>Креативный стиль</h4>
+                                <p>Для дизайнеров и творческих агентств</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-visual">
+                    <div class="animated-cube" id="animated-cube" aria-label="3D куб с элементами веб-разработки">
+                        <div class="cube-side front">САЙТ</div>
+                        <div class="cube-side back">ДИЗАЙН</div>
+                        <div class="cube-side right">SEO</div>
+                        <div class="cube-side left">КОД</div>
+                        <div class="cube-side top">UI/UX</div>
+                        <div class="cube-side bottom">SMM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <div class="client-photo">
+                        <!-- Lazy loaded image -->
+                        <img data-src="https://randomuser.me/api/portraits/men/32.jpg" 
+                             src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%2300f3ff' opacity='0.1'/%3E%3C/svg%3E"
+                             alt="Александр Петров"
+                             class="lazy">
+                    </div>
+                    <p>"NeonFuture создали для нас потрясающий лендинг, который увеличил конверсию на 40%! Профессиональный подход и внимание к деталям впечатляют."</p>
+                    <div class="client-name">Александр Петров</div>
+                    <div class="client-position">Директор "ТехноСтарт"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <h2 class="section-title">Наши результаты</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="counter1">0</div>
+                    <h3>Реализованных проектов</h3>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="counter2">0</div>
+                    <h3>Довольных клиентов</h3>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="counter3">0</div>
+                    <h3>Средний рост конверсии</h3>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="counter4">0</div>
+                    <h3>Дней экономии времени</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="services" id="contact">
+        <div class="container">
+            <h2 class="section-title">Заказать сайт</h2>
+            <p style="text-align: center; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">Оставьте заявку, и мы свяжемся с вами в течение 1 часа для бесплатной консультации</p>
+            
+            <form class="contact-form" id="contact-form">
+                <div class="form-group">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" placeholder="Иван Иванов" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Тип сайта</label>
+                    <select id="service" required>
+                        <option value="">Выберите тип</option>
+                        <option value="landing">Лендинг-пейдж</option>
+                        <option value="shop">Интернет-магазин</option>
+                        <option value="corporate">Корпоративный сайт</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="message">Дополнительная информация</label>
+                    <textarea id="message" rows="4" placeholder="Опишите ваши пожелания к сайту..."></textarea>
+                </div>
+                <div class="form-group full-width" style="text-align: center;">
+                    <button type="submit" class="cta-button">Отправить заявку</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <a href="#" class="logo">NeonFuture</a>
+            <p>Создаем будущее вашего бизнеса в интернете</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                <a href="#" class="social-link" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <div class="greeting">
+                <i class="fas fa-heart" style="color: #ff00cc;"></i> Привет Жене Дычкину! <i class="fas fa-heart" style="color: #00ff9d;"></i>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 NeonFuture. Все права защищены. Создание и продвижение сайтов.
+                <br>Телефон: +7 (999) 123-45-67 | Email: info@neonfuture.ru
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lazy load JS -->
+    <script>
+        // Load non-critical JS after page load
+        function loadScript(src, async = true) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.async = async;
+                script.onload = resolve;
+                script.onerror = reject;
+                document.body.appendChild(script);
+            });
+        }
+        
+        // Start loading main JS after critical content
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                setTimeout(() => {
+                    loadScript('js/main.min.js');
+                }, 1000);
+            });
+        } else {
+            setTimeout(() => {
+                loadScript('js/main.min.js');
+            }, 1000);
+        }
+        
+        // Simple lazy loading for images
+        document.addEventListener('DOMContentLoaded', function() {
+            const lazyImages = [].slice.call(document.querySelectorAll('img.lazy'));
+            
+            if ('IntersectionObserver' in window) {
+                const lazyImageObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            const lazyImage = entry.target;
+                            lazyImage.src = lazyImage.dataset.src;
+                            lazyImage.classList.remove('lazy');
+                            lazyImageObserver.unobserve(lazyImage);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(function(lazyImage) {
+                    lazyImageObserver.observe(lazyImage);
+                });
+            } else {
+                // Fallback for older browsers
+                lazyImages.forEach(function(img) {
+                    img.src = img.dataset.src;
+                    img.classList.remove('lazy');
+                });
+            }
+        });
+        
+        // Form fallback functionality
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в течение часа!');
+            this.reset();
+        });
+    </script>
+    
+    <!-- Fallback for JS disabled -->
+    <noscript>
+        <style>
+            .animated-cube { animation: none; }
+            .service-card:hover { transform: none; }
+            .nav-links { display: flex; }
+            .menu-toggle { display: none; }
+        </style>
+    </noscript>
+</body>
+</html>
